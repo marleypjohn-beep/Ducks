@@ -1,0 +1,44 @@
+---
+title: "Seasons"
+---
+
+```{r}
+#| message: false
+
+library(tidyverse)
+library(ggridges)
+```
+
+```{r}
+mallards <- read_rds("data/mallards.rds")
+```
+
+```{r}
+mallards |>
+  count(month, name = "gps_fixes") |>
+  print(n = Inf)
+```
+```{r}
+summary(mallards$speed)
+```
+```{r}
+#| message: false
+#| fig-height: 7
+
+mallards |>
+  filter(!is.na(speed), speed <= 30, !is.na(month)) |>
+  ggplot(aes(x = speed, y = fct_rev(month))) +
+  geom_density_ridges(
+    scale = 1.25,
+    rel_min_height = 0.01,
+    fill = "#9BD3D0",
+    color = "#176B87"
+  ) +
+  coord_cartesian(xlim = c(0, 30)) +
+  labs(
+    title = "Mallard Speed Distributions by Month",
+    x = "Speed (m/s)",
+    y = NULL
+  ) +
+  theme_minimal()
+```
