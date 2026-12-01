@@ -1,3 +1,7 @@
 ---
 title: "Mallard Duck Movement"
 ---
+
+Lake Constance sits where Germany, Switzerland, and Austria meet. This site follows 52 mallards tagged near the lake and tracked by GPS between 2007 and 2017. The records come from a study by Korner, Sauter, Fiedler, and Jenni and were archived on [Movebank](https://www.movebank.org/).
+
+Most GPS fixes clustered near the lake, while a few ducks traveled hundreds of kilometers northeast. Average recorded speeds were highest in July and August. Open **Map** in the navbar to see where individual ducks were tracked, or choose **Seasons** to compare their recorded speeds month by month.
