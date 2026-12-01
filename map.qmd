@@ -1,0 +1,52 @@
+---
+title: "Map"
+---
+
+```{r}
+#| message: false
+
+library(tidyverse)
+library(sf)
+library(rnaturalearth)
+```
+
+```{r}
+#| cache: true
+
+mallards <- read_csv(
+  "data/mallards.csv",
+  col_types = cols(timestamp = col_datetime()),
+  show_col_types = FALSE
+) |>
+  mutate(
+    month = lubridate::month(timestamp, label = TRUE, abbr = FALSE),
+    month_num = lubridate::month(timestamp),
+    year = lubridate::year(timestamp),
+    season = factor(
+      case_when(
+        month_num %in% 3:5 ~ "Spring",
+        month_num %in% 6:8 ~ "Summer",
+        month_num %in% 9:11 ~ "Autumn",
+        month_num %in% c(12, 1, 2) ~ "Winter"
+      ),
+      levels = c("Winter", "Spring", "Summer", "Autumn")
+    )
+  )
+
+write_rds(mallards, "data/mallards.rds")
+```
+
+```{r}
+mallards |>
+  count(duck_id, sort = TRUE, name = "gps_fixes")
+```
+
+```{r}
+mallards |>
+  summarise(
+    min_latitude = min(lat, na.rm = TRUE),
+    max_latitude = max(lat, na.rm = TRUE),
+    min_longitude = min(long, na.rm = TRUE),
+    max_longitude = max(long, na.rm = TRUE)
+  )
+```
