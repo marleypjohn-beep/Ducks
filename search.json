@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Mallard Duck Movement",
+    "section": "",
+    "text": "Lake Constance sits where Germany, Switzerland, and Austria meet. This site follows 52 mallards tagged near the lake and tracked by GPS between 2007 and 2017. The records come from a study by Korner, Sauter, Fiedler, and Jenni and were archived on Movebank.\nMost GPS fixes clustered near the lake, while a few ducks traveled hundreds of kilometers northeast. Average recorded speeds were highest in July and August. Open Map in the navbar to see where individual ducks were tracked, or choose Seasons to compare their recorded speeds month by month."
+  },
+  {
+    "objectID": "map.html",
+    "href": "map.html",
+    "title": "Map",
+    "section": "",
+    "text": "# A tibble: 52 × 2\n   duck_id                    gps_fixes\n   &lt;chr&gt;                          &lt;int&gt;\n 1 2351 - Radolfzell JC 72052     20169\n 2 1806 - Radolfzell JC70792      10139\n 3 2318 - Radolfzell JC 72053      9522\n 4 2312 - Radolfzell JC 72051      7163\n 5 2497 - Radolfzell JC74415       4835\n 6 2339 - Radolfzell JC 72018      4645\n 7 2495 - Radolfzell JC74406       3030\n 8 2501 - Radolfzell JC74418       2861\n 9 2502 - Radolfzell JC74417       2715\n10 2489 - Radolfzell JC74412       2514\n# ℹ 42 more rows\n\n\n\n\n# A tibble: 1 × 4\n  min_latitude max_latitude min_longitude max_longitude\n         &lt;dbl&gt;        &lt;dbl&gt;         &lt;dbl&gt;         &lt;dbl&gt;\n1         47.3         53.9          7.83          23.6"
+  },
+  {
+    "objectID": "seasons.html",
+    "href": "seasons.html",
+    "title": "Seasons",
+    "section": "",
+    "text": "# A tibble: 12 × 2\n   month     gps_fixes\n   &lt;ord&gt;         &lt;int&gt;\n 1 January        3266\n 2 February       4960\n 3 March          7524\n 4 April          6369\n 5 May            3423\n 6 June           2842\n 7 July           5748\n 8 August         9659\n 9 September     20977\n10 October        9890\n11 November       4825\n12 December       3796\n\n\n\n\n    Min.  1st Qu.   Median     Mean  3rd Qu.     Max.      NAs \n  0.0000   0.1000   0.2200   0.4156   0.4400 127.4500     2312"
+  }
+]
